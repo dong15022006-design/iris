@@ -15,7 +15,6 @@
         }
 
         body {
-            /* Nền gradient rực rỡ, chuyển động nhẹ */
             background: linear-gradient(-45deg, #1e3c72, #2a5298, #764ba2, #667eea);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
@@ -23,8 +22,8 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
-            overflow: hidden;
+            padding: 16px;
+            overflow-y: auto;
         }
 
         @keyframes gradientBG {
@@ -33,12 +32,13 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Các đốm sáng trang trí phía sau */
+        /* Đốm sáng trang trí cố định theo khung nhìn để không gây tràn trang */
         .orb {
-            position: absolute;
+            position: fixed;
             border-radius: 50%;
             filter: blur(80px);
             z-index: -1;
+            pointer-events: none;
             animation: float 6s infinite alternate;
         }
         .orb-1 { width: 300px; height: 300px; background: rgba(255, 100, 150, 0.4); top: -10%; left: -10%; }
@@ -55,29 +55,29 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             width: 100%;
-            max-width: 450px;
-            padding: 45px 35px;
-            border-radius: 30px;
+            max-width: 440px;
+            margin: auto;
+            padding: 24px 26px;
+            border-radius: 26px;
             box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
             position: relative;
             z-index: 1;
         }
 
-        /* Nút đăng xuất VIP */
         .logout-btn {
             position: absolute;
-            top: 25px;
-            right: 25px;
+            top: 20px;
+            right: 20px;
             background: rgba(255, 255, 255, 0.1);
             color: #ff6b6b;
-            width: 45px;
-            height: 45px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             text-decoration: none;
-            font-size: 18px;
+            font-size: 16px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             transition: all 0.3s ease;
         }
@@ -89,14 +89,13 @@
             box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
         }
 
-        /* Icon Header */
         .header-icon {
-            width: 80px;
-            height: 80px;
+            width: 60px;
+            height: 60px;
             background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
-            margin: 0 auto 20px;
+            margin: 0 auto 12px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -104,51 +103,50 @@
         }
 
         .header-icon i {
-            font-size: 35px;
+            font-size: 26px;
             color: #fff;
             filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
         }
 
         h2 {
             color: #fff;
-            font-size: 26px;
+            font-size: 23px;
             text-align: center;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
         p.subtitle {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 20px;
         }
 
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 12px;
             position: relative;
         }
 
         label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             color: rgba(255, 255, 255, 0.9);
             font-size: 13px;
             font-weight: 500;
-            padding-left: 5px;
-            letter-spacing: 0.5px;
+            padding-left: 4px;
         }
 
         input {
             width: 100%;
-            padding: 16px 20px;
+            padding: 11px 16px;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.07);
             outline: none;
-            font-size: 15px;
+            font-size: 14px;
             color: #fff;
             font-weight: 600;
             transition: all 0.3s ease;
@@ -158,34 +156,31 @@
             color: rgba(255, 255, 255, 0.4);
         }
 
-        /* Hiệu ứng phát sáng khi click vào ô input */
         input:focus {
             background: rgba(255, 255, 255, 0.15);
             border-color: #00d2ff;
             box-shadow: 0 0 15px rgba(0, 210, 255, 0.4), inset 0 0 10px rgba(0, 210, 255, 0.1);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
-        /* Nút bấm Gradient cực chất */
         button {
             width: 100%;
-            padding: 18px;
+            padding: 14px;
             border: none;
-            border-radius: 15px;
+            border-radius: 14px;
             background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
             color: white;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             letter-spacing: 1px;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            margin-top: 15px;
+            margin-top: 8px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
             position: relative;
             overflow: hidden;
         }
 
-        /* Hiệu ứng ánh sáng lướt qua nút */
         button::before {
             content: '';
             position: absolute;
@@ -198,7 +193,7 @@
         }
 
         button:hover {
-            transform: translateY(-5px) scale(1.02);
+            transform: translateY(-3px) scale(1.01);
             box-shadow: 0 15px 25px rgba(0, 210, 255, 0.4);
         }
 
@@ -213,12 +208,10 @@
 </head>
 <body>
 
-    <!-- Các đốm sáng nền -->
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
     <div class="container">
-        <!-- Nút Đăng xuất -->
         <a href="/logout" class="logout-btn" title="Đăng xuất">
             <i class="fa-solid fa-power-off"></i>
         </a>
@@ -229,7 +222,7 @@
 
         <h2>Dự Đoán Hoa Iris</h2>
         <p class="subtitle">Trải nghiệm AI nhận diện loài hoa</p>
-        
+
         <form action="/predict" method="POST">
             <div class="form-group">
                 <label>Chiều dài đài hoa (Sepal Length - cm):</label>
@@ -247,10 +240,9 @@
                 <label>Chiều rộng cánh hoa (Petal Width - cm):</label>
                 <input type="number" name="petal_width" step="0.1" value="0.2" required>
             </div>
-            
+
             <button type="submit">DỰ ĐOÁN NGAY <i class="fa-solid fa-wand-magic-sparkles" style="margin-left: 8px;"></i></button>
         </form>
-        
     </div>
 
 </body>

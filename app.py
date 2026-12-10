@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request, Form, Depends, HTTPException
+from fastapi import FastAPI, Request, Form, Depends
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
@@ -13,15 +13,15 @@ import hashlib
 app = FastAPI(title="Iris Classification API")
 app.add_middleware(SessionMiddleware, secret_key="chuoi-bi-mat-cuc-ky-an-toan")
 
-# THÊM DÒNG NÀY ĐỂ HIỂN THỊ ẢNH TĨNH
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# Đường dẫn thư mục gốc của project
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+# Mount thư mục ảnh tĩnh và templates
+app.mount("/static", StaticFiles(directory=os.path.join(base_dir, "static")), name="static")
+templates = Jinja2Templates(directory=os.path.join(base_dir, "templates"))
 
 # Load model
-model = joblib.load("svm_model.pkl")
-
-# Đường dẫn templates
-base_dir = os.path.dirname(os.path.abspath(__file__))
-templates = Jinja2Templates(directory=os.path.join(base_dir, "templates"))
+model = joblib.load(os.path.join(base_dir, "svm_model.pkl"))
 
 # ---------------------------------------------------------
 # CẤU HÌNH CƠ SỞ DỮ LIỆU SQL (SQLite)
@@ -73,13 +73,13 @@ def login_page(request: Request):
 async def login(request: Request, email: str = Form(...), password: str = Form(...), db: SessionLocal = Depends(get_db)):
     hashed_pw = hash_password(password)
     user = db.query(User).filter(User.email == email, User.password == hashed_pw).first()
-    
+
     if user:
         request.session["user"] = email
         return RedirectResponse(url="/", status_code=303)
     else:
         return templates.TemplateResponse(
-            request=request, name="login.html", 
+            request=request, name="login.html",
             context={"error": "Sai email hoặc mật khẩu!"}
         )
 
@@ -88,15 +88,15 @@ async def register(request: Request, email: str = Form(...), password: str = For
     existing_user = db.query(User).filter(User.email == email).first()
     if existing_user:
         return templates.TemplateResponse(
-            request=request, name="login.html", 
+            request=request, name="login.html",
             context={"error": "Email này đã được đăng ký!"}
         )
-        
+
     new_user = User(email=email, password=hash_password(password))
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
-    
+
     request.session["user"] = email
     return RedirectResponse(url="/", status_code=303)
 
@@ -110,43 +110,43 @@ def logout(request: Request):
 # ---------------------------------------------------------
 FLOWER_INFO = {
     "setosa": {
-        "img": "/static/images/setosa.jpg",
+        "img": "/static/setosa.jpg",
         "desc": "Iris Setosa là loài hoa nhỏ nhắn, thường mọc ở vùng khí hậu lạnh. Đặc trưng bởi những cánh hoa nhỏ, màu tím nhạt hoặc xanh dương."
     },
     "versicolor": {
-        "img": "/static/images/versicolor.jpg",
+        "img": "/static/versicolor.jpg",
         "desc": "Iris Versicolor (Blue Flag) có nguồn gốc từ Bắc Mỹ. Loài hoa này nổi bật với sự pha trộn độc đáo giữa màu xanh lam và tím trên cánh hoa."
     },
     "virginica": {
-        "img": "/static/images/virginica.jpg",
+        "img": "/static/virginica.jpg",
         "desc": "Iris Virginica là loài hoa lớn, phát triển mạnh mẽ ở vùng đất ngập nước. Cánh hoa rộng, màu tím đậm mang vẻ đẹp kiêu sa và quyến rũ."
     }
 }
 
 @app.post("/predict")
 async def predict(
-    request: Request, 
-    sepal_length: float = Form(...), 
-    sepal_width: float = Form(...), 
-    petal_length: float = Form(...), 
+    request: Request,
+    sepal_length: float = Form(...),
+    sepal_width: float = Form(...),
+    petal_length: float = Form(...),
     petal_width: float = Form(...)
 ):
     # Kiểm tra đăng nhập
     if "user" not in request.session:
         return RedirectResponse(url="/login", status_code=303)
-        
+
     features = [[sepal_length, sepal_width, petal_length, petal_width]]
     prediction_id = int(model.predict(features)[0])
-    
+
     species_dict = {0: "setosa", 1: "versicolor", 2: "virginica"}
     species_name = species_dict[prediction_id]
-    
+
     flower_data = FLOWER_INFO[species_name]
-    
+
     # Trả về trang result.html
     return templates.TemplateResponse(
-        request=request, 
-        name="result.html", 
+        request=request,
+        name="result.html",
         context={
             "prediction": species_name,
             "flower_img": flower_data["img"],
