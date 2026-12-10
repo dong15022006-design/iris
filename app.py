@@ -4,6 +4,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.orm import declarative_base, sessionmaker
+from fastapi.staticfiles import StaticFiles
 import joblib
 import os
 import hashlib
@@ -11,6 +12,9 @@ import hashlib
 # Khởi tạo app
 app = FastAPI(title="Iris Classification API")
 app.add_middleware(SessionMiddleware, secret_key="chuoi-bi-mat-cuc-ky-an-toan")
+
+# THÊM DÒNG NÀY ĐỂ HIỂN THỊ ẢNH TĨNH
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Load model
 model = joblib.load("svm_model.pkl")
@@ -106,15 +110,15 @@ def logout(request: Request):
 # ---------------------------------------------------------
 FLOWER_INFO = {
     "setosa": {
-        "img": "https://upload.wikimedia.org/wikipedia/commons/5/56/Iris_setosa_2.jpg",
+        "img": "/static/images/setosa.jpg",
         "desc": "Iris Setosa là loài hoa nhỏ nhắn, thường mọc ở vùng khí hậu lạnh. Đặc trưng bởi những cánh hoa nhỏ, màu tím nhạt hoặc xanh dương."
     },
     "versicolor": {
-        "img": "https://upload.wikimedia.org/wikipedia/commons/4/41/Iris_versicolor_3.jpg",
+        "img": "/static/images/versicolor.jpg",
         "desc": "Iris Versicolor (Blue Flag) có nguồn gốc từ Bắc Mỹ. Loài hoa này nổi bật với sự pha trộn độc đáo giữa màu xanh lam và tím trên cánh hoa."
     },
     "virginica": {
-        "img": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Iris_virginica.jpg",
+        "img": "/static/images/virginica.jpg",
         "desc": "Iris Virginica là loài hoa lớn, phát triển mạnh mẽ ở vùng đất ngập nước. Cánh hoa rộng, màu tím đậm mang vẻ đẹp kiêu sa và quyến rũ."
     }
 }
