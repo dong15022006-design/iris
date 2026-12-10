@@ -1,0 +1,17 @@
+# Môi trường ảo
+venv/
+env/
+.venv/
+
+# File rác của Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# File cấu hình của VS Code
+.vscode/
+
+# File môi trường (chứa mật khẩu, API key nếu có)
+.env
