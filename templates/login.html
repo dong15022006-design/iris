@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Iris API</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #e0e5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #e0e5ec;
+            width: 380px;
+            padding: 40px 30px;
+            border-radius: 30px;
+            /* Hiệu ứng Neumorphism nổi khối */
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), 
+                       -9px -9px 16px rgba(255,255,255, 0.5);
+            text-align: center;
+        }
+        .logo-box {
+            width: 70px;
+            height: 70px;
+            background-color: #e0e5ec;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 5px 5px 10px rgb(163,177,198,0.6), 
+                        inset -5px -5px 10px rgba(255,255,255, 0.5);
+        }
+        .logo-box i {
+            font-size: 30px;
+            color: #333;
+        }
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 16px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: none;
+            border-radius: 15px;
+            background-color: #e0e5ec;
+            outline: none;
+            font-size: 14px;
+            color: #555;
+            box-shadow: inset 5px 5px 10px rgb(163,177,198,0.6), 
+                        inset -5px -5px 10px rgba(255,255,255, 0.5);
+        }
+        .input-group input::placeholder {
+            color: #aaa;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background-color: #2196f3;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 5px 5px 10px rgba(33, 150, 243, 0.4), 
+                        -5px -5px 10px rgba(255, 255, 255, 0.5);
+            transition: 0.3s;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .btn:hover {
+            background-color: #1976d2;
+        }
+        .divider {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e0e5ec;
+            color: #555;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 5px 5px 10px rgb(163,177,198,0.6), 
+                        -5px -5px 10px rgba(255,255,255, 0.5);
+            transition: 0.2s;
+        }
+        .social-btn:hover {
+            box-shadow: inset 5px 5px 10px rgb(163,177,198,0.6), 
+                        inset -5px -5px 10px rgba(255,255,255, 0.5);
+        }
+        .footer-text {
+            font-size: 13px;
+            color: #777;
+        }
+        .footer-text a {
+            color: #333;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .error-msg {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        /* Ẩn form đăng ký */
+        .register-form { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- FORM ĐĂNG NHẬP -->
+        <div class="login-section">
+            <div class="logo-box">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h2>Xin chào</h2>
+            <p class="subtitle">Hệ thống dự đoán hoa Iris</p>
+
+            <form action="/login" method="POST">
+                {% if error %}
+                    <div class="error-msg">{{ error }}</div>
+                {% endif %}
+                
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <!-- Đã đổi placeholder -->
+                    <input type="email" name="email" placeholder="Nhập Email của bạn" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <!-- Đã đổi placeholder -->
+                    <input type="password" name="password" placeholder="Nhập mật khẩu" required>
+                </div>
+                
+                <button type="submit" class="btn">Đăng nhập</button>
+            </form>
+
+            <p class="divider">Hoặc đăng nhập bằng</p>
+            <div class="social-login">
+                <div class="social-btn"><i class="fa-brands fa-google"></i></div>
+                <div class="social-btn"><i class="fa-brands fa-facebook-f"></i></div>
+                <div class="social-btn"><i class="fa-brands fa-github"></i></div>
+            </div>
+
+            <p class="footer-text">Bạn chưa có tài khoản? <a href="#" class="toggle-btn">Đăng ký ngay</a></p>
+        </div>
+
+        <!-- FORM ĐĂNG KÝ -->
+        <div class="register-section register-form">
+            <div class="logo-box">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2>Tạo tài khoản</h2>
+            <p class="subtitle">Tham gia cùng chúng mình</p>
+
+            <form action="/register" method="POST">
+                {% if error %}
+                    <div class="error-msg">{{ error }}</div>
+                {% endif %}
+                
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Nhập Email của bạn" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" placeholder="Tạo mật khẩu" required>
+                </div>
+                
+                <button type="submit" class="btn">Đăng ký</button>
+            </form>
+
+            <p class="footer-text" style="margin-top: 30px;">Đã có tài khoản? <a href="#" class="toggle-btn">Đăng nhập</a></p>
+        </div>
+    </div>
+
+    <script>
+        const loginSection = document.querySelector('.login-section');
+        const registerSection = document.querySelector('.register-section');
+        const toggleBtns = document.querySelectorAll('.toggle-btn');
+
+        toggleBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (loginSection.style.display === 'none') {
+                    loginSection.style.display = 'block';
+                    registerSection.style.display = 'none';
+                } else {
+                    loginSection.style.display = 'none';
+                    registerSection.style.display = 'block';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

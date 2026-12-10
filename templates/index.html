@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự Đoán Hoa Iris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #e0e5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #e0e5ec;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 30px;
+            border-radius: 30px;
+            /* Hiệu ứng Neumorphism nổi khối */
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), 
+                       -9px -9px 16px rgba(255,255,255, 0.5);
+            position: relative;
+        }
+
+        /* Nút đăng xuất */
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #e0e5ec;
+            color: #e74c3c;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 5px 5px 10px rgb(163,177,198,0.6), 
+                       -5px -5px 10px rgba(255,255,255, 0.5);
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            box-shadow: inset 5px 5px 10px rgb(163,177,198,0.6), 
+                        inset -5px -5px 10px rgba(255,255,255, 0.5);
+            color: #c0392b;
+        }
+
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #e0e5ec;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 5px 5px 10px rgb(163,177,198,0.6), 
+                        inset -5px -5px 10px rgba(255,255,255, 0.5);
+        }
+
+        .header-icon i {
+            font-size: 30px;
+            color: #2196f3;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            color: #777;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            padding-left: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background-color: #e0e5ec;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            /* Viền lõm vào */
+            box-shadow: inset 5px 5px 10px rgb(163,177,198,0.6), 
+                        inset -5px -5px 10px rgba(255,255,255, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background-color: #2196f3;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 5px 5px 10px rgba(33, 150, 243, 0.4), 
+                       -5px -5px 10px rgba(255, 255, 255, 0.5);
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1);
+            transform: translateY(0);
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            display: none;
+            /* Hiệu ứng nổi lên */
+            box-shadow: 5px 5px 10px rgb(163,177,198,0.6), 
+                       -5px -5px 10px rgba(255,255,255, 0.5);
+        }
+
+        .success {
+            color: #2e7d32;
+            background-color: #e0e5ec;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .error {
+            color: #c62828;
+            background-color: #e0e5ec;
+            border-left: 5px solid #c62828;
+        }
+
+        .result-species {
+            font-size: 22px;
+            text-transform: capitalize;
+            display: block;
+            margin-top: 5px;
+            color: #2196f3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Nút Đăng xuất -->
+        <a href="/logout" class="logout-btn" title="Đăng xuất">
+            <i class="fa-solid fa-power-off"></i>
+        </a>
+
+        <div class="header-icon">
+            <i class="fa-brands fa-envira"></i>
+        </div>
+
+        <h2>Dự Đoán Hoa Iris</h2>
+        <p class="subtitle">Nhập các thông số để nhận diện loài hoa</p>
+        
+        <div class="form-group">
+            <label>Chiều dài đài hoa (Sepal Length - cm):</label>
+            <input type="number" id="sepal_length" step="0.1" value="5.1">
+        </div>
+        <div class="form-group">
+            <label>Chiều rộng đài hoa (Sepal Width - cm):</label>
+            <input type="number" id="sepal_width" step="0.1" value="3.5">
+        </div>
+        <div class="form-group">
+            <label>Chiều dài cánh hoa (Petal Length - cm):</label>
+            <input type="number" id="petal_length" step="0.1" value="1.4">
+        </div>
+        <div class="form-group">
+            <label>Chiều rộng cánh hoa (Petal Width - cm):</label>
+            <input type="number" id="petal_width" step="0.1" value="0.2">
+        </div>
+        
+        <button onclick="predict()">Dự Đoán Ngay</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function predict() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.style.display = "none";
+            resultDiv.className = "";
+
+            const data = {
+                sepal_length: parseFloat(document.getElementById("sepal_length").value),
+                sepal_width: parseFloat(document.getElementById("sepal_width").value),
+                petal_length: parseFloat(document.getElementById("petal_length").value),
+                petal_width: parseFloat(document.getElementById("petal_width").value)
+            };
+
+            try {
+                // Gọi API nội bộ của FastAPI
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    if(response.status === 403) {
+                         window.location.href = "/login"; // Nếu session hết hạn thì về login
+                         return;
+                    }
+                    throw new Error("Lỗi khi gọi API");
+                }
+
+                const result = await response.json();
+                
+                resultDiv.style.display = "block";
+                resultDiv.className = "success";
+                // Hiển thị kết quả
+                resultDiv.innerHTML = `
+                    Kết quả dự đoán:
+                    <span class="result-species">${result.prediction}</span>
+                `;
+                
+            } catch (error) {
+                resultDiv.style.display = "block";
+                resultDiv.className = "error";
+                resultDiv.innerHTML = "Có lỗi xảy ra! Vui lòng kiểm tra lại.";
+                console.error(error);
+            }
+        }
+    </script>
+
+</body>
+</html>
