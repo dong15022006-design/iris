@@ -110,11 +110,7 @@
 <body>
 
     <div class="card">
-        <img
-            src="{{ url_for('static', filename=prediction.lower() + '.jpg') }}"
-            alt="Hoa Iris {{ prediction }}"
-            class="flower-image"
-        >
+        <img src="{{ flower_img }}" alt="Hoa Iris {{ prediction }}" class="flower-image">
 
         <h1>Kết quả nhận diện</h1>
         <h2>{{ prediction }}</h2>
