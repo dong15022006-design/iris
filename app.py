@@ -1,7 +1,6 @@
 from fastapi import FastAPI, Request, Form, Depends, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -103,20 +102,50 @@ def logout(request: Request):
     return RedirectResponse(url="/login", status_code=303)
 
 # ---------------------------------------------------------
-# API DỰ ĐOÁN
+# API DỰ ĐOÁN VÀ TRANG KẾT QUẢ
 # ---------------------------------------------------------
-class IrisInput(BaseModel):
-    sepal_length: float
-    sepal_width: float
-    petal_length: float
-    petal_width: float
+FLOWER_INFO = {
+    "setosa": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/5/56/Iris_setosa_2.jpg",
+        "desc": "Iris Setosa là loài hoa nhỏ nhắn, thường mọc ở vùng khí hậu lạnh. Đặc trưng bởi những cánh hoa nhỏ, màu tím nhạt hoặc xanh dương."
+    },
+    "versicolor": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/4/41/Iris_versicolor_3.jpg",
+        "desc": "Iris Versicolor (Blue Flag) có nguồn gốc từ Bắc Mỹ. Loài hoa này nổi bật với sự pha trộn độc đáo giữa màu xanh lam và tím trên cánh hoa."
+    },
+    "virginica": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Iris_virginica.jpg",
+        "desc": "Iris Virginica là loài hoa lớn, phát triển mạnh mẽ ở vùng đất ngập nước. Cánh hoa rộng, màu tím đậm mang vẻ đẹp kiêu sa và quyến rũ."
+    }
+}
 
 @app.post("/predict")
-def predict(data: IrisInput, request: Request):
+async def predict(
+    request: Request, 
+    sepal_length: float = Form(...), 
+    sepal_width: float = Form(...), 
+    petal_length: float = Form(...), 
+    petal_width: float = Form(...)
+):
+    # Kiểm tra đăng nhập
     if "user" not in request.session:
-        raise HTTPException(status_code=403, detail="Bạn cần đăng nhập")
+        return RedirectResponse(url="/login", status_code=303)
         
-    features = [[data.sepal_length, data.sepal_width, data.petal_length, data.petal_width]]
-    prediction = int(model.predict(features)[0])
-    species = {0: "setosa", 1: "versicolor", 2: "virginica"}
-    return {"class_id": prediction, "prediction": species[prediction]}
+    features = [[sepal_length, sepal_width, petal_length, petal_width]]
+    prediction_id = int(model.predict(features)[0])
+    
+    species_dict = {0: "setosa", 1: "versicolor", 2: "virginica"}
+    species_name = species_dict[prediction_id]
+    
+    flower_data = FLOWER_INFO[species_name]
+    
+    # Trả về trang result.html
+    return templates.TemplateResponse(
+        request=request, 
+        name="result.html", 
+        context={
+            "prediction": species_name,
+            "flower_img": flower_data["img"],
+            "description": flower_data["desc"]
+        }
+    )
